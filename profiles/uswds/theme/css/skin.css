@@ -31,6 +31,8 @@ body,
 .usa-card__body,
 .usa-summary-box,
 .usa-alert,
+.usa-alert__body,
+.usa-alert__text,
 .usa-list {
   color: var(--sitelift-text, var(--uswds-text));
   font-family: var(--sitelift-font, var(--uswds-font));
@@ -173,4 +175,14 @@ body {
 /* Contact details: USWDS resets <address> to italic */
 .sitelift-contact {
   font-style: normal;
+}
+
+/* Components are drawn one after another with nothing between them, so each one gives the next some room */
+.usa-prose + *,
+.usa-summary-box + *,
+.usa-alert + *,
+.usa-accordion + *,
+.usa-card-group + *,
+.grid-row + * {
+  margin-top: 2rem;
 }
