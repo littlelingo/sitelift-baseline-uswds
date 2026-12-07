@@ -1,0 +1,14 @@
+{% if c.heading %}
+<div class="usa-summary-box" role="region" aria-labelledby="summary-box-{{ uid }}">
+  <div class="usa-summary-box__body">
+    <h3 class="usa-summary-box__heading" id="summary-box-{{ uid }}">{{ c.heading }}</h3>
+    {% if c.html %}<div class="usa-summary-box__text">{{ c.html|raw }}</div>{% endif %}
+  </div>
+</div>
+{% else %}
+<div class="usa-summary-box">
+  <div class="usa-summary-box__body">
+    {% if c.html %}<div class="usa-summary-box__text">{{ c.html|raw }}</div>{% endif %}
+  </div>
+</div>
+{% endif %}

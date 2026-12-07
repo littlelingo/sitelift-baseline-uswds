@@ -1,0 +1,9 @@
+{% if c.heading %}<div class="usa-prose"><h2>{{ c.heading }}</h2></div>{% endif %}
+<div class="usa-accordion usa-accordion--bordered">
+  {% for item in c.items %}
+  <h3 class="usa-accordion__heading">
+    <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="accordion-{{ uid }}-{{ loop.index }}">{{ item.title }}</button>
+  </h3>
+  <div id="accordion-{{ uid }}-{{ loop.index }}" class="usa-accordion__content usa-prose">{{ item.html|raw }}</div>
+  {% endfor %}
+</div>

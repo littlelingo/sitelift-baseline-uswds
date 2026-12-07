@@ -1,0 +1,8 @@
+<div class="usa-prose">
+  {% if c.heading %}<h2>{{ c.heading }}</h2>{% endif %}
+  <ul>
+    {% for item in c.items %}
+    <li><a href="{{ item.url }}">{{ item.label }}</a>{% if item.file %} <span class="usa-hint">({{ item.file }})</span>{% endif %}{% if item.description %}<br>{{ item.description }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>

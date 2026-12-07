@@ -1,0 +1,139 @@
+name: uswds
+title: U.S. Web Design System
+version: 3.14.0
+sources:
+- id: uswds
+  kind: reference
+  url: https://designsystem.digital.gov
+  roles:
+  - components
+  - guidance
+page_template: Every page gets a hero from its title and summary. The body is an ordered list of components.
+components:
+  rich_text:
+    use: Default for ordinary prose. Fields - html.
+  callout:
+    use: A short highlighted statement. Fields - heading, html.
+  alert:
+    use: Notices that something is important, time-sensitive or a warning. Fields - variant (info|warning), heading, html.
+  accordion:
+    use: Question/answer or expandable sections. Fields - heading (optional), items[{title, html}].
+  cards:
+    use: A group of 2+ parallel items each with a title, short text and optional link (staff, programs, offices). Fields - heading, items[{heading,
+      html, label, url}].
+  link_collection:
+    use: A titled list of links, optionally with one-line descriptions. Fields - heading, items[{label, url, description}].
+  document_list:
+    use: Downloadable files (PDF, DOC, XLS). Fields - heading, items[{label, url, description}].
+  highlight:
+    use: A multi-column section of grouped links, each column a short title with a list of links. Fields - heading, html (intro), items[{title,
+      html, links[{label, url}]}].
+  contact:
+    use: Contact details for an office or person. Fields - heading, html.
+archetypes:
+- basic
+- landing
+theme_css:
+- css/uswds.min.css
+- css/skin.css
+drupal:
+  theme: uswds
+  preview:
+    css:
+    - baseline/css/uswds.min.css
+    - baseline/css/skin.css
+    hero: <header class="usa-section"><div class="grid-container"><h1 class="usa-sitelift-title"></h1><p class="usa-intro"></p></div></header>
+    title_selector: .usa-sitelift-title
+    summary_selector: .usa-intro
+    body: <main class="grid-container usa-section">{body}</main>
+  editor:
+    options:
+      variant:
+      - info
+      - warning
+    components:
+      rich_text:
+        fields:
+        - html
+        required:
+        - html
+      callout:
+        fields:
+        - heading
+        - html
+        required_any:
+        - heading
+        - html
+      alert:
+        fields:
+        - variant
+        - heading
+        - html
+        required:
+        - html
+      accordion:
+        fields:
+        - heading
+        item_fields:
+        - title
+        - html
+        items_required: true
+        item_required:
+        - title
+        - html
+      cards:
+        fields:
+        - heading
+        item_fields:
+        - heading
+        - html
+        - label
+        - url
+        - image
+        items_required: true
+        item_required_any:
+        - heading
+        - title
+      link_collection:
+        fields:
+        - heading
+        item_fields:
+        - label
+        - url
+        - description
+        - file
+        items_required: true
+        item_required:
+        - label
+        - url
+      document_list:
+        fields:
+        - heading
+        item_fields:
+        - label
+        - url
+        - description
+        - file
+        items_required: true
+        item_required:
+        - label
+        - url
+      highlight:
+        fields:
+        - heading
+        - html
+        item_fields:
+        - title
+        - html
+        - links
+        items_required: true
+        item_required_any:
+        - heading
+        - title
+      contact:
+        fields:
+        - heading
+        - html
+        required:
+        - html
+

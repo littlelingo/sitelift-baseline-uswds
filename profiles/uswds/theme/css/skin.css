@@ -1,0 +1,176 @@
+/* The USWDS look, re-skinned with the site's colours and fonts (ADR-0022).
+ *
+ * The engine writes the site's brand as variables on :root (baseline/skin-vars.css, loaded before this baseline's stylesheets):
+ *   --sitelift-text, -page, -accent, -font, -heading-font, -accent-dark, -accent-light, -on-accent
+ * A role the site does not give is left out, so every read below carries USWDS's own value as the fallback and the stock look shows.
+ * USWDS 3 has no runtime variables of its own, so each rule here overrides one USWDS rule of equal specificity by loading after it.
+ * Focus rings, error and success colours and the warning palette stay USWDS's: they carry meaning and keep their contrast.
+ */
+
+/* USWDS values, named once so the fallbacks read the same everywhere. */
+:root {
+  --uswds-text: #1b1b1b;
+  --uswds-page: #fff;
+  --uswds-accent: #005ea2;
+  --uswds-accent-dark: #1a4480;
+  --uswds-accent-darker: #162e51;
+  --uswds-accent-light: #e7f6f8;
+  --uswds-on-accent: #fff;
+  --uswds-font: "Source Sans Pro Web", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  --uswds-heading-font: "Merriweather Web", Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Body text and headings */
+body,
+.usa-prose,
+.usa-prose > p,
+.usa-prose > ul,
+.usa-prose > ol,
+.usa-prose > table,
+.usa-accordion__content,
+.usa-card__body,
+.usa-summary-box,
+.usa-alert,
+.usa-list {
+  color: var(--sitelift-text, var(--uswds-text));
+  font-family: var(--sitelift-font, var(--uswds-font));
+}
+
+body {
+  background-color: var(--sitelift-page, var(--uswds-page));
+}
+
+.usa-prose > h1, .usa-prose > h2, .usa-prose > h3, .usa-prose > h4, .usa-prose > h5,
+.usa-card__heading {
+  font-family: var(--sitelift-heading-font, var(--uswds-heading-font));
+}
+
+.usa-prose > h6,
+.usa-accordion__heading, .usa-accordion__button,
+.usa-summary-box__heading, .usa-alert__heading {
+  font-family: var(--sitelift-heading-font, var(--uswds-font));
+}
+
+.usa-prose > h1, .usa-prose > h2, .usa-prose > h3, .usa-prose > h4, .usa-prose > h5, .usa-prose > h6,
+.usa-accordion__heading, .usa-card__heading, .usa-summary-box__heading, .usa-alert__heading {
+  color: var(--sitelift-text, var(--uswds-text));
+}
+
+/* Links */
+.usa-link,
+.usa-prose > p > a,
+.usa-prose > ul a,
+.usa-prose > ol a,
+.usa-summary-box a,
+.usa-alert__text a,
+.usa-accordion__content a,
+.usa-card__body a,
+.usa-card__heading a {
+  color: var(--sitelift-accent, var(--uswds-accent));
+}
+
+.usa-link:visited,
+.usa-prose > p > a:visited,
+.usa-prose > ul a:visited,
+.usa-prose > ol a:visited,
+.usa-summary-box a:visited,
+.usa-accordion__content a:visited,
+.usa-card__body a:visited {
+  color: var(--sitelift-accent-dark, #54278f);
+}
+
+.usa-link:hover,
+.usa-prose > p > a:hover,
+.usa-prose > ul a:hover,
+.usa-prose > ol a:hover,
+.usa-summary-box a:hover,
+.usa-accordion__content a:hover,
+.usa-card__body a:hover {
+  color: var(--sitelift-accent-dark, var(--uswds-accent-dark));
+}
+
+/* Buttons */
+.usa-button {
+  background-color: var(--sitelift-accent, var(--uswds-accent));
+  color: var(--sitelift-on-accent, var(--uswds-on-accent));
+  font-family: var(--sitelift-font, var(--uswds-font));
+}
+
+.usa-button:visited {
+  background-color: var(--sitelift-accent, var(--uswds-accent));
+  color: var(--sitelift-on-accent, var(--uswds-on-accent));
+}
+
+.usa-button:hover,
+.usa-button.usa-button--hover {
+  background-color: var(--sitelift-accent-dark, var(--uswds-accent-dark));
+  color: var(--sitelift-on-accent, var(--uswds-on-accent));
+}
+
+.usa-button:active,
+.usa-button.usa-button--active {
+  background-color: var(--sitelift-accent-dark, var(--uswds-accent-darker));
+  color: var(--sitelift-on-accent, var(--uswds-on-accent));
+}
+
+.usa-button--outline,
+.usa-button--outline:visited {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--sitelift-accent, var(--uswds-accent));
+  color: var(--sitelift-accent, var(--uswds-accent));
+}
+
+.usa-button--outline:hover {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--sitelift-accent-dark, var(--uswds-accent-dark));
+  color: var(--sitelift-accent-dark, var(--uswds-accent-dark));
+}
+
+.usa-button--outline:active {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--sitelift-accent-dark, var(--uswds-accent-darker));
+  color: var(--sitelift-accent-dark, var(--uswds-accent-darker));
+}
+
+/* Accordion: the header's hover and the bordered frame follow the accent; USWDS's grey shows where the site gives none */
+.usa-accordion__button:hover {
+  background-color: var(--sitelift-accent-light, #dfe1e2);
+}
+
+.usa-accordion__content {
+  background-color: var(--sitelift-page, var(--uswds-page));
+  border-color: var(--sitelift-accent-light, #f0f0f0);
+}
+
+/* Alerts: an info alert follows the accent; warning keeps USWDS's yellow, which carries the meaning */
+.usa-alert--info,
+.usa-alert--info .usa-alert__body {
+  background-color: var(--sitelift-accent-light, var(--uswds-accent-light));
+}
+
+.usa-alert--info {
+  border-left-color: var(--sitelift-accent, #00bde3);
+}
+
+/* Summary box */
+.usa-summary-box {
+  background-color: var(--sitelift-accent-light, var(--uswds-accent-light));
+  border-color: var(--sitelift-accent-light, #99deea);
+}
+
+/* Cards */
+.usa-card__container {
+  background-color: var(--sitelift-page, var(--uswds-page));
+  border-color: var(--sitelift-accent-light, #dfe1e2);
+}
+
+.usa-card__header,
+.usa-card__body,
+.usa-card__footer {
+  color: var(--sitelift-text, var(--uswds-text));
+}
+
+/* Contact details: USWDS resets <address> to italic */
+.sitelift-contact {
+  font-style: normal;
+}

@@ -1,0 +1,15 @@
+{% if c.variant == 'warning' %}
+<div class="usa-alert usa-alert--warning">
+  <div class="usa-alert__body">
+    {% if c.heading %}<h3 class="usa-alert__heading">{{ c.heading }}</h3>{% endif %}
+    <div class="usa-alert__text">{{ c.html|raw }}</div>
+  </div>
+</div>
+{% else %}
+<div class="usa-alert usa-alert--info">
+  <div class="usa-alert__body">
+    {% if c.heading %}<h3 class="usa-alert__heading">{{ c.heading }}</h3>{% endif %}
+    <div class="usa-alert__text">{{ c.html|raw }}</div>
+  </div>
+</div>
+{% endif %}

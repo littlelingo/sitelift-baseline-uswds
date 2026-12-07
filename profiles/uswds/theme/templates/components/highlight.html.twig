@@ -1,0 +1,21 @@
+<div class="usa-prose">
+  {% if c.heading %}<h2>{{ c.heading }}</h2>{% endif %}
+  {% if c.html %}{{ c.html|raw }}{% endif %}
+</div>
+<div class="grid-row grid-gap">
+  {% for item in c.items %}
+  <div class="tablet:grid-col margin-bottom-3">
+    <div class="usa-prose">
+      {% if item.title %}<h3>{{ item.title }}</h3>{% endif %}
+      {% if item.html %}{{ item.html|raw }}{% endif %}
+      {% if item.links %}
+      <ul>
+        {% for link in item.links %}
+        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
