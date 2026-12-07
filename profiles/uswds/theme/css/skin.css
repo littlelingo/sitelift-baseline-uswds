@@ -1,7 +1,8 @@
 /* The USWDS look, re-skinned with the site's colours and fonts (ADR-0022).
  *
  * The engine writes the site's brand as variables on :root (baseline/skin-vars.css, loaded before this baseline's stylesheets):
- *   --sitelift-text, -page, -accent, -font, -heading-font, -accent-dark, -accent-light, -on-accent
+ *   --sitelift-text, -page, -accent, -font, -heading-font, -accent-dark, -on-accent
+ * (-accent-light is not used: the engine's derived light shade is a tint of hue, not a pale background, so tints are mixed from the accent here.)
  * A role the site does not give is left out, so every read below carries USWDS's own value as the fallback and the stock look shows.
  * USWDS 3 has no runtime variables of its own, so each rule here overrides one USWDS rule of equal specificity by loading after it.
  * Focus rings, error and success colours and the warning palette stay USWDS's: they carry meaning and keep their contrast.
@@ -14,7 +15,6 @@
   --uswds-accent: #005ea2;
   --uswds-accent-dark: #1a4480;
   --uswds-accent-darker: #162e51;
-  --uswds-accent-light: #e7f6f8;
   --uswds-on-accent: #fff;
   --uswds-font: "Source Sans Pro Web", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   --uswds-heading-font: "Merriweather Web", Georgia, Cambria, "Times New Roman", Times, serif;
@@ -134,18 +134,18 @@ body {
 
 /* Accordion: the header's hover and the bordered frame follow the accent; USWDS's grey shows where the site gives none */
 .usa-accordion__button:hover {
-  background-color: var(--sitelift-accent-light, #dfe1e2);
+  background-color: color-mix(in srgb, var(--sitelift-accent, #71767a) 20%, #fff);
 }
 
 .usa-accordion__content {
   background-color: var(--sitelift-page, var(--uswds-page));
-  border-color: var(--sitelift-accent-light, #f0f0f0);
+  border-color: color-mix(in srgb, var(--sitelift-accent, #c9c9c9) 15%, #fff);
 }
 
 /* Alerts: an info alert follows the accent; warning keeps USWDS's yellow, which carries the meaning */
 .usa-alert--info,
 .usa-alert--info .usa-alert__body {
-  background-color: var(--sitelift-accent-light, var(--uswds-accent-light));
+  background-color: color-mix(in srgb, var(--sitelift-accent, #00bde3) 10%, #fff);
 }
 
 .usa-alert--info {
@@ -154,14 +154,14 @@ body {
 
 /* Summary box */
 .usa-summary-box {
-  background-color: var(--sitelift-accent-light, var(--uswds-accent-light));
-  border-color: var(--sitelift-accent-light, #99deea);
+  background-color: color-mix(in srgb, var(--sitelift-accent, #00bde3) 10%, #fff);
+  border-color: color-mix(in srgb, var(--sitelift-accent, #00bde3) 40%, #fff);
 }
 
 /* Cards */
 .usa-card__container {
   background-color: var(--sitelift-page, var(--uswds-page));
-  border-color: var(--sitelift-accent-light, #dfe1e2);
+  border-color: color-mix(in srgb, var(--sitelift-accent, #71767a) 30%, #fff);
 }
 
 .usa-card__header,

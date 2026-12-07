@@ -1,6 +1,6 @@
 # sitelift-baseline-uswds
 
-The [U.S. Web Design System](https://designsystem.digital.gov) (USWDS) 3.14.0 packaged as a [sitelift](https://github.com/) baseline (ADR-0022).
+The [U.S. Web Design System](https://designsystem.digital.gov) (USWDS) 3.14.0 packaged as a sitelift baseline (ADR-0022).
 A site's profile says `extends: uswds@3.14.0` and this baseline fills the components and tokens the site lacks: accordion, cards, summary box,
 alerts, link and document lists, highlight columns, contact and prose. Borrowed components are skinned with the site's own colours and fonts and
 need no approval; where the site gives nothing, USWDS's own look shows.
