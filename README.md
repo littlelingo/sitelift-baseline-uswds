@@ -61,6 +61,25 @@ baselines:
 and in the site's profile add `extends: uswds@3.14.0`. Then `sitelift profile fetch-baseline <profile>` and `sitelift profile install-baseline <profile>`.
 The engine refuses an archive whose checksum differs from the pin.
 
+## Releasing
+
+A release is a tagged GitHub release whose asset is the packed archive. The engine's fetch sends no credentials, so the repo and its release must be public.
+
+1. Run `build.py` if USWDS moved, then `uv run --project $ENGINE python scripts/check.py`.
+2. Pack: `uv run --project $ENGINE sitelift profile pack-baseline uswds --out uswds-<version>.tar.gz`. Note the sha256 it prints.
+3. Commit, tag `v<version>` and push the tag.
+4. `gh release create v<version> uswds-<version>.tar.gz --title "uswds <version>" --notes "sha256: <sha256>"`.
+5. In each workspace, pin the asset address and checksum:
+
+```yaml
+baselines:
+  uswds@<version>:
+    url: https://github.com/<owner>/sitelift-baseline-uswds/releases/download/v<version>/uswds-<version>.tar.gz
+    sha256: <sha256>
+```
+
+A changed skin, template or profile changes the sha256, so release it as a new version (`3.14.0-1` for a packaging revision); never replace an asset a workspace already pins.
+
 ## License
 
 USWDS is public domain: the project's work is a U.S. government work (CC0 1.0 Universal), with some third-party components under their own
