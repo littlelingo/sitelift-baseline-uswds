@@ -1,6 +1,6 @@
 name: uswds
 title: U.S. Web Design System
-version: 3.14.0
+version: 3.14.0-1
 sources:
 - id: uswds
   kind: reference

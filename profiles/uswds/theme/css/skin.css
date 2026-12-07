@@ -186,3 +186,83 @@ body {
 .grid-row + * {
   margin-top: 2rem;
 }
+
+/* Page chrome. The engine draws the page (header, main, footer) with its own bare classes and a baseline ships only components, so nothing here
+ * gives the page a width or padding. These rules do it by hand, with USWDS's container width (64rem) and its 1rem / 2rem side padding. */
+.sitelift-header,
+.sitelift-main,
+.sitelift-footer {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 64rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 40em) {
+  .sitelift-header,
+  .sitelift-main,
+  .sitelift-footer {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.sitelift-header {
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--sitelift-accent, #71767a) 30%, #fff);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  padding-top: 1rem;
+}
+
+.sitelift-header__name {
+  color: var(--sitelift-accent-dark, var(--uswds-accent-darker));
+  font-family: var(--sitelift-heading-font, var(--uswds-heading-font));
+  font-size: 1.46rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.sitelift-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sitelift-nav__link {
+  color: var(--sitelift-accent, var(--uswds-accent));
+  font-family: var(--sitelift-font, var(--uswds-font));
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sitelift-nav__link:hover {
+  text-decoration: underline;
+}
+
+.sitelift-nav__link.is-active,
+.sitelift-nav__link[aria-current] {
+  border-bottom: 0.25rem solid var(--sitelift-accent, var(--uswds-accent));
+  color: var(--sitelift-text, var(--uswds-text));
+}
+
+.sitelift-main {
+  padding-bottom: 2rem;
+  padding-top: 2rem;
+}
+
+.sitelift-footer {
+  border-top: 1px solid color-mix(in srgb, var(--sitelift-accent, #71767a) 30%, #fff);
+  font-family: var(--sitelift-font, var(--uswds-font));
+  padding-bottom: 2rem;
+  padding-top: 1.5rem;
+}
